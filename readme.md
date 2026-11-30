@@ -1,4 +1,28 @@
-# ChessViz
+# ChessViz — how much does the opening decide a chess game?
+
+**Live demo: [maxime-antoine-dev.github.io/chess-viz](https://maxime-antoine-dev.github.io/chess-viz/)**
+
+![Chess opening visualization](thumbnail.png)
+
+Linked, interactive D3.js visualizations of chess openings, built from the
+[Lichess open database](https://database.lichess.org/). They answer three questions:
+
+- **Which openings are played most, and what results do they give** — by Elo range?
+- **How accurately do players play the opening?**
+- **After losing the advantage in the opening, can you come back?**
+
+It is aimed at players building an opening repertoire who want to see the global trends
+behind it. Every view shares the same filters, so selecting an opening or an Elo range in one
+updates the others.
+
+Built as a team of five for the [Data Visualization](https://lyondataviz.github.io/teaching/lyon1-m2/2025/)
+course of the AI Master's at Université Claude Bernard Lyon 1. Context and design rationale: [about.html](about.html).
+
+| | |
+|---|---|
+| **Data pipeline** | Python — PGN parsing, Parquet intermediate storage, one builder per visualization producing the JSON the front end reads |
+| **Front end** | D3.js, plain JavaScript (an abstract `Visualization` base class, one subclass per chart), no framework |
+| **Dataset** | Lichess standard rated games, 2013 sample (engine evaluations exist for ~6% of games) |
 
 ## Contributors
 
@@ -8,29 +32,7 @@
 + [Mustapha EL ABRIDI](https://www.linkedin.com/in/mustapha-el-abridi-987a23254/)
 + [Salim CHABCHOUB](https://www.linkedin.com/in/salim-chabchoub-a6200b224/)
 
-## About
-
-![Chess opening visualization](thumbnail.png)
-
-This project focuses on the analytical study of chess openings. See [about.html](about.html) for more details on the project context and problematics.
-
-The project was developed as part of the [Data Visualization](https://lyondataviz.github.io/teaching/lyon1-m2/2025/) course at Claude Bernard University Lyon 1.
-
-View the project on : [viz.maxime-antoine.eu](https://viz.maxime-antoine.eu)
-
-## Dataset
-
-The dataset used in this project is sourced from [Lichess.org](https://database.lichess.org/), a popular online chess platform. It contains detailed records of chess games played on the platform, including information about openings, player ratings, and game outcomes.
-
-## Visualization
-
-The visualizations were created using [D3.js](https://d3js.org/). They aim to provide insights into the effectiveness of different chess openings and their impact on game results. All visualizations are linked together to allow for interactive exploration of the data.
-
-Voici **la même section traduite en anglais**, avec un ton clair et académique, prête à être intégrée directement dans ton `README.md` :
-
-
-
-##  Project Structure
+## Project Structure
 
 ```text
 chess-viz/
@@ -41,11 +43,11 @@ chess-viz/
 ├── js/                   # JavaScript files (D3.js & front-end logic)
 ├── index.html            # Main visualization page
 ├── about.html            # Project context, problem statement and explanations
-├── readme.md             # Project documentation
+├── readme.md             # This file
 ```
 
 
-##  Data Processing (`data_processing/`)
+## Data Processing (`data_processing/`)
 
 This directory contains the **entire data processing pipeline**, from raw game files to the final JSON files consumed by D3.js.
 
@@ -62,13 +64,13 @@ data_processing/
 ├── json/                 # Final JSON outputs for the front-end
 ```
 
-###  `parser/`
+### `parser/`
 
 * Loading and parsing Lichess PGN files
 * Extraction of openings, results, ELO ratings, and player colors
 * Data normalization and cleaning
 
-###  `builders/`
+### `builders/`
 
 Each builder corresponds to **a specific visualization**:
 
@@ -80,7 +82,7 @@ These scripts generate the JSON files consumed by D3.js.
 
 
 
-##  Data (`data/`)
+## Data (`data/`)
 
 **Ready-to-use datasets** for the front-end visualizations.
 
@@ -94,7 +96,7 @@ data/
 Each file corresponds to a specific visualization.
 
 
-##  Front-end (`js/`)
+## Front-end (`js/`)
 
 This directory contains **all interactive and graphical logic**, built using **D3.js**.
 
@@ -134,7 +136,7 @@ css/
 
 
 
-##  Assets (`img/`)
+## Assets (`img/`)
 
 ```text
 img/
@@ -143,7 +145,7 @@ img/
 
 
 
-##  Data Flow
+## Data Flow
 
 ```text
 Lichess PGN
@@ -159,7 +161,7 @@ D3.js Visualizations
 
 
 
-##  Design Choices
+## Design Choices
 
 * Clear separation between **data processing** and **visualization**
 * Reproducible and modular processing pipeline
